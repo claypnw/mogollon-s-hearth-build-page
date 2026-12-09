@@ -266,6 +266,11 @@
     .prop-hint { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
 
   </style>
+<script>document.documentElement.className += ' js';</script>
+<style>
+  html.js #prop-table tbody { visibility: hidden; }
+  html.js.ready #prop-table tbody { visibility: visible; }
+</style>
 </head>
 <body id="top">
   <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
@@ -393,18 +398,18 @@
           <p class="kicker">The collection</p>
           <h2>Prop inventory</h2>
         </div>
-        <p class="section-lede">Every piece gathered for the house so far, and where each one will serve. Tap a column heading to sort.</p>
+        <p class="section-lede">Every piece gathered for the house so far, and where each one will serve.</p>
       </div>
-      <p class="prop-hint">89 items · tap any column heading to sort</p>
+      <p class="prop-hint" id="prop-count">92 items</p>
       <div class="prop-wrap">
-        <table id="prop-table" aria-label="Mogollon's Hearth prop inventory, sortable">
+        <table id="prop-table" aria-label="Mogollon's Hearth prop inventory">
           <thead>
             <tr>
-              <th data-type="num">#<span class="dir"></span></th>
+              <th>#</th>
               <th>Photo</th>
-              <th data-type="str">Item<span class="dir"></span></th>
-              <th data-type="str">Where / how used<span class="dir"></span></th>
-              <th data-type="str">Notes<span class="dir"></span></th>
+              <th>Item</th>
+              <th>Where / how used</th>
+              <th>Notes</th>
             </tr>
           </thead>
           <tbody>
@@ -540,34 +545,6 @@
   </footer>
 
   <script>
-  (function () {
-    var table = document.getElementById('prop-table');
-    if (!table) return;
-    var tbody = table.querySelector('tbody');
-    var dir = 1, lastCol = -1;
-    table.querySelectorAll('thead th').forEach(function (th, col) {
-      th.addEventListener('click', function () {
-        var type = th.getAttribute('data-type');
-        if (!type) return;
-        if (col === lastCol) { dir = -dir; } else { dir = 1; lastCol = col; }
-        table.querySelectorAll('thead .dir').forEach(function (el) { el.textContent = ''; });
-        th.querySelector('.dir').textContent = dir === 1 ? '\u25B2' : '\u25BC';
-        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-        rows.sort(function (a, b) {
-          var av = a.children[col].getAttribute('data-v') || a.children[col].textContent.trim();
-          var bv = b.children[col].getAttribute('data-v') || b.children[col].textContent.trim();
-          var cmp;
-          if (type === 'num') { cmp = parseFloat(av) - parseFloat(bv); }
-          else { cmp = av.localeCompare(bv); }
-          return cmp * dir;
-        });
-        rows.forEach(function (r) { tbody.appendChild(r); });
-      });
-    });
-  })();
-  </script>
-
-<script>
 /* The return road (Clay, 2026-12-08): every page remembers the
    menu its reader came from and sends them back to that menu.
    The menu that opened the visit named itself in the address
@@ -619,5 +596,89 @@
 })();
 </script>
 
+
+<script>
+  (function () {
+    var table = document.getElementById('prop-table');
+    if (!table) return;
+    var tbody = table.querySelector('tbody');
+    var hint = document.getElementById('prop-count');
+    var wrap = table.parentNode;
+    var PAGE_SIZE = 50;
+    var items = [], shown = 0, chain = 0;
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function findPhotos(cell) {
+      var photos = [], re = /!\[.*?\]\((.*?)\)/g, m;
+      while ((m = re.exec(cell))) photos.push(m[1]);
+      return photos;
+    }
+    function parseMD(text) {
+      var rows = [], lines = text.split('\n');
+      for (var i = 0; i < lines.length; i++) {
+        var t = lines[i].trim();
+        if (t.charAt(0) !== '|') continue;
+        var cells = t.split('|').slice(1, -1).map(function (c) {
+          return c.trim();
+        });
+        if (cells.length < 5) continue;
+        if (!/^\d+$/.test(cells[0])) continue;
+        rows.push({ n: parseInt(cells[0], 10),
+                    photos: findPhotos(cells[1]), item: cells[2],
+                    use: cells[3], notes: cells[4] });
+      }
+      return rows;
+    }
+    function rowHtml(it) {
+      var photo = '';
+      if (it.photos.length) {
+        var fname = it.photos[0].split('/').pop();
+        photo = '<a href="production/item.html?n=' + it.n +
+          '"><img src="props/' + fname + '?v=2" alt="Item ' + it.n +
+          ' photo" loading="lazy"></a>';
+      }
+      return '<tr><td data-v="' + it.n + '">' + it.n + '</td><td>' +
+        photo + '</td><td>' + esc(it.item) + '</td><td>' +
+        esc(it.use) + '</td><td>' + esc(it.notes) + '</td></tr>';
+    }
+    function renderMore(myChain) {
+      var stop = Math.min(shown + PAGE_SIZE, items.length);
+      var htmlRows = '';
+      while (shown < stop) { htmlRows += rowHtml(items[shown]); shown++; }
+      tbody.insertAdjacentHTML('beforeend', htmlRows);
+      if (document.documentElement.className.indexOf('ready') < 0) {
+        document.documentElement.className += ' ready';
+      }
+      if (hint) {
+        hint.textContent = shown >= items.length
+          ? (items.length + ' items')
+          : ('Showing ' + shown + ' of ' + items.length + ' items');
+      }
+      if (shown < items.length && myChain === chain) {
+        window.setTimeout(function () { renderMore(myChain); }, 120);
+      }
+    }
+    function showReadError() {
+      var p = document.createElement('p');
+      p.className = 'prop-hint';
+      p.textContent = 'The ledger can’t be reached just now — a flash flood blocks the road ahead. Try again in a little while.';
+      wrap.parentNode.replaceChild(p, wrap);
+      if (hint) hint.textContent = '';
+    }
+    fetch('production/hearth-prop-inventory.md', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('read failed');
+      return r.text();
+    }).then(function (text) {
+      items = parseMD(text);
+      if (!items.length) throw new Error('read failed');
+      chain++;
+      tbody.innerHTML = '';
+      shown = 0;
+      renderMore(chain);
+    }).catch(showReadError);
+  })();
+</script>
 </body>
 </html>
