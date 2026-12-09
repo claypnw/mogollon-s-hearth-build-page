@@ -667,7 +667,7 @@
       wrap.parentNode.replaceChild(p, wrap);
       if (hint) hint.textContent = '';
     }
-    fetch('production/hearth-prop-inventory.md', { cache: 'no-store' }).then(function (r) {
+    fetch('https://raw.githubusercontent.com/claypnw/mogollon-s-hearth-build-page/data/production/hearth-prop-inventory.md?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('read failed');
       return r.text();
     }).then(function (text) {
