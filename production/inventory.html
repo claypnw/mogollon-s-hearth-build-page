@@ -136,7 +136,7 @@
   });
   search.addEventListener('input', render);
 
-  fetch('hearth-prop-inventory.md', { cache: 'no-store' })
+  fetch('https://raw.githubusercontent.com/claypnw/mogollon-s-hearth-build-page/data/production/hearth-prop-inventory.md?t=' + Date.now(), { cache: 'no-store' })
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text();
