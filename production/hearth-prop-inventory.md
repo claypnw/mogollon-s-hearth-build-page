@@ -143,6 +143,14 @@
 |---|-------|----------------|-------|-------|
 | 89 | ![89](../props/prop-89-candle-holder.jpg) | Cast metal candle holder — bronze-brown finish, stands on small paw feet, scrolls and ivy leaves worked at both ends, the word "Welcome" in raised letters on the front panel | Candle holder — hearth or tavern-table light; a wine bottle or a mug also fits in it | Local pickup, Nov 27, 2026 — store not named |
 
+## Dec 8, 2026
+
+| # | Photo | Item | Where/how used | Notes |
+|---|-------|----------------|-------|-------|
+| 90 | ![90](../props/prop-90-red-lotus-candle-holder.jpg) | Red glass lotus candle holder — deep red glass flower in a lotus shape, rings of pointed petals opening out from a cupped center | Candle holder — hearth or tavern-table light | Photo sent by WhatsApp, Dec 8, 2026 — pickup not named; no tag or writing readable |
+| 91 | ![91](../props/prop-91-steel-mug.jpg) | Stainless steel mug — barrel-shaped, Moscow-mule style, flat handle, festival lettering printed on the side | Mead mug — mead-hall table, once the festival print is painted over | Photo sent by WhatsApp, Dec 8, 2026 — the festival lettering on the side is to be painted over, at Clay's word |
+| 92 | ![92](../props/prop-92-giant-teddy-bear.jpg) | Giant plush teddy bear — light tan fur, cream muzzle and foot pads, dark nose, red ribbon bow at its neck | Guest-room piece — a big soft bear for visiting young adventurers | Photo sent by WhatsApp, Dec 8, 2026 — tag still on the bow |
+
 ## Suggested groupings (vignettes)
 
 1. **Soul-gem altar** — both LED bases lit, aura points + eggs + obsidian sphere on/around them. Dark corner, maximum glow.
