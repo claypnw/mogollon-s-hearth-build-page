@@ -4,6 +4,12 @@ name: Rebuild inventory table
 # markdown. Every item-page save commits to production/hearth-prop-inventory.md,
 # which triggers this workflow to regenerate the table in index.html.
 # The workflow's own commit only touches index.html, so it never retriggers itself.
+#
+# Fix (2026-12-09): the run now takes the newest main at the moment it starts,
+# not the commit that set it off, and runs queue one at a time instead of
+# racing. Four saves landing seconds apart can no longer leave the table
+# built from an old copy of the list, and a moved main no longer turns the
+# run's send away.
 
 on:
   push:
@@ -15,11 +21,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: rebuild-inventory-table
+  cancel-in-progress: false
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,4 +43,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
           git diff --cached --quiet || git commit -m "Auto-rebuild inventory table from master"
+          git pull --rebase origin main
           git push
