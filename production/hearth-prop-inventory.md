@@ -151,6 +151,22 @@
 | 91 | ![91](../props/prop-91-steel-mug.jpg) | Stainless steel mug — barrel-shaped, Moscow-mule style, flat handle, festival lettering printed on the side | Mead mug — mead-hall table, once the festival print is painted over | Photo sent by WhatsApp, Dec 8, 2026 — the festival lettering on the side is to be painted over, at Clay's word |
 | 92 | ![92](../props/prop-92-giant-teddy-bear.jpg) | Giant plush teddy bear — light tan fur, cream muzzle and foot pads, dark nose, red ribbon bow at its neck | Guest-room piece — a big soft bear for visiting young adventurers | Photo sent by WhatsApp, Dec 8, 2026 — tag still on the bow |
 
+## Dec 12, 2026
+
+| # | Photo | Item | Where/how used | Notes |
+|---|-------|----------------|-------|-------|
+| 93 | ![93](../props/prop-93-stone-dagger.jpg) | White stone dagger in its clear sleeve — long leaf-shaped blade, turned handle with a spiral twist (look of selenite) | Altar piece — laid beside the soul-gem bases | Photo sent by WhatsApp, Dec 12, 2026 — no tag or writing |
+| 94 | ![94](../props/prop-94-stone-skull.jpg) | Carved stone skull — green, blue-green, and purple bands, light passing through (look of fluorite) | Crypt corner — with the skull planter | Photo sent by WhatsApp, Dec 12, 2026 — no tag or writing |
+| 95 | ![95](../props/prop-95-skull-bowl.jpg) | Clear skull bowl with a rainbow sheen — open top, teeth cut at the jaw | Crypt corner — small holder for rings or loose stones | Photo sent by WhatsApp, Dec 12, 2026 — stone or glass cannot be told from the photo |
+| 96 | ![96](../props/prop-96-smoky-point.jpg) | Large raw crystal point — grey-brown smoke tint, rough sides (look of smoky quartz) | Soul-gem altar — the big dark point | Photo sent by WhatsApp, Dec 12, 2026 — no tag or writing |
+| 97 | ![97](../props/prop-97-stone-plate.jpg) | Round flat white stone plate in its bag (look of selenite) | Altar plate — under a point or the dagger | Price sticker in the photo: $2.50 |
+| 98 | ![98](../props/prop-98-stone-bowl.jpg) | Round white stone bowl in its wrap, thick rounded rim (look of selenite) | Offering bowl — beside the heart stone bowl, #21 | Price sticker in the photo: $4.50 |
+| 99 | ![99](../props/prop-99-clear-point.jpg) | Smaller raw crystal point — clear and white, rough sides (look of clear quartz) | Soul-gem altar — the clear point beside the smoky one | Photo sent by WhatsApp, Dec 12, 2026 — no tag or writing |
+| 100 | ![100](../props/prop-100-stone-ball.jpg) ![100b](../props/prop-100b-light-base.jpg) | White stone ball (look of selenite) with its round wood light base — USB cord, switch on the cord, light in the middle of the base | Soul-gem altar — the ball lit from under it | Two photos, one set: the ball, then the underside of the base. Print read on the base: DC5V, 7938 |
+| 101 | ![101](../props/prop-101-solar-stand.jpg) | Solar turning display stand, black, with its box — clear round turning plate on a square base | Display stand — turns a small stone piece slowly in the light | Box reads "Solar Showcase-BD"; price sticker in the photo: $3.99 |
+| 102 | ![102](../props/prop-102-gift-box.jpg) | Open Christmas gift box — red and white candy stripes outside, green paper with white snowflakes inside, brass-colored latch, green ribbons holding the lid open | Gift box — holds a quest reward or a guest token | Photo sent by WhatsApp, Dec 12, 2026 — no price readable |
+| 103 | ![103](../props/prop-103-manikin-hand.jpg) | Wood manikin right hand, 10-inch, in its clear box — label reads "CURATE+Colour — WOOD MANIKIN — 10 in (25.4 cm)", "FEMALE • RIGHT", number 861765 | Manikin hand — a guide hand for drawing and carving | Photo sent by WhatsApp, Dec 12, 2026 — price partly covered, not readable beyond "00" |
+
 ## Suggested groupings (vignettes)
 
 1. **Soul-gem altar** — both LED bases lit, aura points + eggs + obsidian sphere on/around them. Dark corner, maximum glow.
