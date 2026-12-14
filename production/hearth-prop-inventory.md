@@ -167,6 +167,12 @@
 | 102 | ![102](../props/prop-102-gift-box.jpg) | Open Christmas gift box — red and white candy stripes outside, green paper with white snowflakes inside, brass-colored latch, green ribbons holding the lid open | Gift box — holds a quest reward or a guest token | Photo sent by WhatsApp, Dec 12, 2026 — no price readable |
 | 103 | ![103](../props/prop-103-manikin-hand.jpg) | Wood manikin right hand, 10-inch, in its clear box — label reads "CURATE+Colour — WOOD MANIKIN — 10 in (25.4 cm)", "FEMALE • RIGHT", number 861765 | Manikin hand — a guide hand for drawing and carving | Photo sent by WhatsApp, Dec 12, 2026 — price partly covered, not readable beyond "00" |
 
+## Dec 13, 2026
+
+| # | Photo | Item | Where/how used | Notes |
+|---|-------|----------------|-------|-------|
+| 104 | | Printed help card — the Band-Aid mark, with the words for getting help | Stands by the guest tablet — tells a guest where help stands, and that the Band-Aid on any page brings it | Not yet made — added at the Admin's word, Dec 13, 2026 |
+
 ## Suggested groupings (vignettes)
 
 1. **Soul-gem altar** — both LED bases lit, aura points + eggs + obsidian sphere on/around them. Dark corner, maximum glow.
