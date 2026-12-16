@@ -30,6 +30,7 @@
   .back { margin: 0 0 18px; font-size: .95rem; }
   .back a { color: var(--wood); }
   h1 { font-family: Georgia, serif; margin: 0 0 4px; font-size: 1.9rem; }
+  h1 .prop-num { font-size: .55em; font-weight: 400; color: var(--muted); white-space: nowrap; }
   .section-tag {
     display: inline-block; background: var(--wood-deep); color: #f7edde;
     font-size: .8rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 14px;
@@ -103,7 +104,7 @@ body { padding-top: 66px; }
 
   <div id="view" class="hidden">
     <span class="section-tag" id="v-section"></span>
-    <h1><span id="v-num"></span>. <span id="v-item"></span></h1>
+    <h1><span id="v-item"></span> <span class="prop-num">(<span id="v-num"></span>)</span></h1>
     <div class="photos" id="v-photos"></div>
     <div class="card">
       <div class="field"><div class="k">Where / how used</div><div id="v-use"></div></div>
