@@ -47,15 +47,25 @@
         --sky: #92aeba;
         --shadow: rgba(0, 0, 0, .34);
       }
+      /* The sheet is the Scroll's parchment in every light: inside
+         the sheet the light dress stands, dark scheme or no. */
+      main {
+        --bg: #e7e1d4; --paper: #f3eee3; --paper-2: #ddd4c3;
+        --ink: #211e19; --muted: #5d584f; --line: #8f8068;
+        --line-soft: rgba(80, 68, 51, .22); --wood: #542d1b;
+        --wood-deep: #2f1a12; --ember: #b54f24; --ember-hot: #d76c2e;
+        --pine: #334a3b; --sky: #708897; --shadow: rgba(40, 29, 18, .18);
+      }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-width: 0;
-      background:
-        repeating-linear-gradient(0deg, transparent 0 47px, var(--line-soft) 48px),
-        var(--bg);
+      /* The dark ground around the sheet (the Admin's word,
+         2026-12-16): the sections stand on one sheet of the
+         Scroll's own parchment — see main below. */
+      background: #171008;
       color: var(--ink);
       font-family: var(--body);
       font-size: 17px;
@@ -141,6 +151,12 @@
     .jumpbar a:last-child { border-right: 0; }
     .jumpbar a:hover, .jumpbar a:focus-visible { background: var(--ember); outline: none; }
     main { overflow: hidden; }
+    /* The sheet itself: the Scroll's own parchment
+       (scroll-parchment.jpg), stretched to the sheet's full size. */
+    main {
+      background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% 100% no-repeat;
+      margin: 20px 18px 26px;
+    }
     .section { width: 100%; max-width: none; margin: 0 auto; padding: clamp(74px, 9vw, 120px) 20px; }
     .section + .section { border-top: 1px solid var(--line-soft); }
     .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .72fr); gap: 44px; align-items: end; margin-bottom: 42px; }
