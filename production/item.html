@@ -17,16 +17,11 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: #171008; color: var(--ink);
+    margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Source Sans 3", "Trebuchet MS", sans-serif;
     font-size: 17px; line-height: 1.55; padding: 24px 16px 70px;
   }
-  /* The sheet: the Scroll's own parchment (the Admin's word,
-     2026-12-16), on the dark ground the body carries. */
-  .wrap {
-    max-width: 720px; margin: 0 auto; padding: 28px 30px 32px;
-    background: #e8c98c url("../scroll-parchment.jpg") 0 0 / 100% 100% no-repeat;
-  }
+  .wrap { max-width: none; width: 100%; margin: 0 auto; }
   .back { margin: 0 0 18px; font-size: .95rem; }
   .back a { color: var(--wood); }
   h1 { font-family: Georgia, serif; margin: 0 0 4px; font-size: 1.9rem; }
@@ -50,8 +45,9 @@
     border-radius: 10px; padding: 20px; box-shadow: 0 12px 30px rgba(40,29,18,.14);
   }
   .btn {
-    display: inline-block; border: none; cursor: pointer; font: inherit; font-weight: 700;
-    background: var(--ember); color: #fff8ee; padding: 14px 28px; border-radius: 10px;
+    display: inline-block; cursor: pointer; font: inherit; font-weight: 700;
+    background: #542d1b; color: #fff; border: 2px solid #2f1a12; padding: 11px 18px;
+    min-height: 50px; border-radius: 9px;
     margin-top: 18px; font-size: 1.05rem;
   }
   .btn:active { transform: translateY(2px); }
