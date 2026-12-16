@@ -47,15 +47,25 @@
         --sky: #92aeba;
         --shadow: rgba(0, 0, 0, .34);
       }
+      /* The sheet is the Scroll's parchment in every light: inside
+         the sheet the light dress stands, dark scheme or no. */
+      main {
+        --bg: #e7e1d4; --paper: #f3eee3; --paper-2: #ddd4c3;
+        --ink: #211e19; --muted: #5d584f; --line: #8f8068;
+        --line-soft: rgba(80, 68, 51, .22); --wood: #542d1b;
+        --wood-deep: #2f1a12; --ember: #b54f24; --ember-hot: #d76c2e;
+        --pine: #334a3b; --sky: #708897; --shadow: rgba(40, 29, 18, .18);
+      }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-width: 0;
-      background:
-        repeating-linear-gradient(0deg, transparent 0 47px, var(--line-soft) 48px),
-        var(--bg);
+      /* The dark ground around the sheet (the Admin's word,
+         2026-12-16): the sections stand on one sheet of the
+         Scroll's own parchment — see main below. */
+      background: #171008;
       color: var(--ink);
       font-family: var(--body);
       font-size: 17px;
@@ -82,13 +92,13 @@
       background: linear-gradient(90deg, #572f1c 0 20%, #bd592a 20% 22%, #3a2118 22% 62%, #70806b 62% 64%, #572f1c 64%);
     }
     .hero-inner {
-      width: 100%; max-width: none; padding-left: 20px; padding-right: 20px;
+      width: min(1180px, calc(100% - 40px));
       margin: 0 auto;
       padding: clamp(88px, 14vw, 176px) 0 clamp(62px, 9vw, 108px);
       position: relative;
       z-index: 1;
     }
-    .identity { max-width: none; }
+    .identity { max-width: 650px; }
     .chapter {
       display: inline-flex;
       gap: 10px;
@@ -102,11 +112,11 @@
     }
     .chapter::before { content: ""; width: 34px; height: 2px; background: #db7440; }
     h1, h2, h3 { font-family: var(--display); line-height: .98; margin: 0; }
-    h1 { max-width: none; font-size: clamp(3.9rem, 9vw, 7.8rem); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
-    .tagline { margin: 20px 0 0; max-width: none; font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.35rem); color: #f2d8ad; line-height: 1.1; }
-    .intro { margin: 24px 0 0; max-width: none; color: #eee6da; font-size: 1.1rem; }
+    h1 { max-width: 620px; font-size: clamp(3.9rem, 9vw, 7.8rem); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+    .tagline { margin: 20px 0 0; max-width: 520px; font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.35rem); color: #f2d8ad; line-height: 1.1; }
+    .intro { margin: 24px 0 0; max-width: 540px; color: #eee6da; font-size: 1.1rem; }
     .jumpbar {
-      width: 100%; max-width: none;
+      width: min(1180px, calc(100% - 40px));
       margin: -30px auto 0;
       position: relative;
       z-index: 2;
@@ -118,12 +128,14 @@
       box-shadow: 0 15px 35px var(--shadow);
       border-bottom: 3px solid var(--ember);
     }
-    .menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
-      display: inline-block; padding: 8px 14px; color: #e8b64c;
-      background: rgba(24,15,9,.88); border: 2px solid #8f8068;
-      border-radius: 10px; font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700; font-size: 11pt; text-decoration: none; }
-    @media print { .menu-back { display: none; } }
+    .menu-back {
+      position: absolute; top: 12px; left: 12px; z-index: 50;
+      display: inline-block; padding: 10px 16px;
+      color: #e8b64c; background: rgba(24,15,9,.85);
+      border: 2px solid #8f8068; border-radius: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+    }
     .to-top {
       display: inline-block; margin-top: 26px; padding: 10px 16px;
       color: #e8b64c; background: rgba(24,15,9,.85);
@@ -141,7 +153,13 @@
     .jumpbar a:last-child { border-right: 0; }
     .jumpbar a:hover, .jumpbar a:focus-visible { background: var(--ember); outline: none; }
     main { overflow: hidden; }
-    .section { width: 100%; max-width: none; margin: 0 auto; padding: clamp(74px, 9vw, 120px) 20px; }
+    /* The sheet itself: the Scroll's own parchment
+       (scroll-parchment.jpg), stretched to the sheet's full size. */
+    main {
+      background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% 100% no-repeat;
+      margin: 20px 18px 26px;
+    }
+    .section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: clamp(74px, 9vw, 120px) 0; }
     .section + .section { border-top: 1px solid var(--line-soft); }
     .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .72fr); gap: 44px; align-items: end; margin-bottom: 42px; }
     .kicker { margin: 0 0 8px; color: var(--ember); font-weight: 700; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; }
@@ -199,7 +217,7 @@
     .feature-copy { padding: clamp(34px, 6vw, 70px); }
     .feature-copy .kicker { color: #e8834d; }
     .feature h3 { font-size: clamp(2.4rem, 4.6vw, 4.7rem); margin-bottom: 20px; }
-    .feature p { color: #dcd3c7; max-width: none; }
+    .feature p { color: #dcd3c7; max-width: 530px; }
     .detail-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
     .detail-list li { position: relative; padding-left: 24px; }
     .detail-list li::before { content: "◆"; position: absolute; left: 0; color: #e8834d; font-size: .75em; top: .25em; }
@@ -222,19 +240,19 @@
     .next-callout strong { font-family: var(--display); font-size: 1.3rem; }
     .next-callout span { color: var(--muted); text-align: right; }
     footer { background: var(--wood-deep); color: #ddd1bf; }
-    .footer-inner { width: 100%; max-width: none; margin: auto; padding: 36px 20px; display: flex; justify-content: space-between; gap: 30px; }
+    .footer-inner { width: min(1120px, calc(100% - 40px)); margin: auto; padding: 36px 0; display: flex; justify-content: space-between; gap: 30px; }
     .footer-inner strong { font-family: var(--display); color: #fff4e2; font-size: 1.25rem; }
     .footer-inner span { color: #bfb3a2; }
     @media (max-width: 760px) {
       .hero { min-height: 700px; background-position: 82% center; }
       .hero::before { background: linear-gradient(180deg, rgba(13,15,14,.08) 0%, rgba(13,15,14,.48) 43%, rgba(13,15,14,.96) 100%); }
-      .hero-inner { width: 100%; max-width: none; padding-bottom: 78px; }
+      .hero-inner { width: min(100% - 30px, 1180px); padding-bottom: 78px; }
       h1 { font-size: clamp(3.4rem, 18vw, 5.2rem); }
-      .jumpbar { width: 100%; max-width: none; margin-top: -22px; }
+      .jumpbar { width: calc(100% - 30px); margin-top: -22px; }
       .jumpbar a { flex: 1 1 50%; padding: 14px 10px; font-size: .92rem; }
       .jumpbar a:nth-child(2) { border-right: 0; }
       .jumpbar a:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.16); }
-      .section { width: 100%; max-width: none; }
+      .section { width: calc(100% - 30px); }
       .section-head, .vision-grid, .comparison, .feature, .journal-card { grid-template-columns: 1fr; }
       .section-head { gap: 18px; }
       .vision-copy { box-shadow: 7px 7px 0 color-mix(in srgb, var(--line) 50%, transparent); }
