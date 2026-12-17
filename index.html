@@ -159,6 +159,13 @@
     main {
       background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% auto repeat-y;
       margin: 20px 18px 26px;
+      /* The words inside the sheet take the sheet's own ink in
+         every light: the dark scheme turns the root ink pale, and
+         words that only inherit the body's color would stand pale
+         on the parchment (the Admin's find, 2026-12-17). The dark
+         scheme's own block above resets main's --ink to the dark
+         ink, so this line reads dark in both schemes. */
+      color: var(--ink);
     }
     .section { width: 100%; max-width: none; margin: 0 auto; padding: clamp(74px, 9vw, 120px) 20px; }
     .section + .section { border-top: 1px solid var(--line-soft); }
