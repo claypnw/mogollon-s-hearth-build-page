@@ -3,6 +3,12 @@
 Run automatically by .github/workflows/rebuild-inventory-table.yml on every
 push that changes production/hearth-prop-inventory.md, and usable locally:
     python3 .github/scripts/rebuild-inventory-table.py
+
+Row form (settled 2026-12-16, the Admin's standards): the piece number
+stands in small letters right after the piece's name —
+<span class="prop-num">(N)</span> — and there is no number column.
+This builder is the form's home: a rebuild must never bring the
+number column back.
 """
 import html as htmlmod
 
@@ -73,8 +79,8 @@ for n, photos, item, use, notes in rows:
     new_rows.append(
         indent
         + (
-            '<tr><td data-v="%d">%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
-            % (n, n, photo_html, esc(item), esc(use), esc(notes))
+            '<tr><td>%s</td><td>%s <span class="prop-num">(%d)</span></td><td>%s</td><td>%s</td></tr>'
+            % (photo_html, esc(item), n, esc(use), esc(notes))
         )
     )
 
