@@ -152,9 +152,12 @@
     .jumpbar a:hover, .jumpbar a:focus-visible { background: var(--ember); outline: none; }
     main { overflow: hidden; }
     /* The sheet itself: the Scroll's own parchment
-       (scroll-parchment.jpg), stretched to the sheet's full size. */
+       (scroll-parchment.jpg), laid in whole sheets down the
+       page's full length — one sheet stretched over a long page
+       grows past what a browser can paint, and the ground below
+       goes dark (the Admin's find, 2026-12-16). */
     main {
-      background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% 100% no-repeat;
+      background: #e8c98c url("scroll-parchment.jpg") 0 0 / 100% auto repeat-y;
       margin: 20px 18px 26px;
     }
     .section { width: 100%; max-width: none; margin: 0 auto; padding: clamp(74px, 9vw, 120px) 20px; }
