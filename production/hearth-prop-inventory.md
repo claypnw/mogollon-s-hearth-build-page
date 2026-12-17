@@ -173,6 +173,13 @@
 |---|-------|----------------|-------|-------|
 | 104 | | Printed help card — the Band-Aid mark, with the words for getting help | Stands by the guest tablet — tells a guest where help stands, and that the Band-Aid on any page brings it | Not yet made — added at the Admin's word, Dec 13, 2026 |
 
+## Dec 16, 2026
+
+| # | Photo | Item | Where/how used | Notes |
+|---|-------|----------------|-------|-------|
+| 105 | ![105](../props/prop-105-glass-jars.jpg) | Clear glass jars with flat glass lids — three heights, smallest to tallest; each lid has a pale seal ring; white sticker scraps cannot be read (×3) | Use not named | Photo sent by WhatsApp, Dec 16, 2026 — where they came from and cost not named |
+| 106 | ![106](../props/prop-106-blue-glasses.jpg) | Blue glass drinking glasses — deep blue at the rim and base, fading to near-clear in the middle; wavy, pinched sides with small bubbles in the glass (×2) | Use not named | Bent — they go straight up halfway, then bend the rest of the way. Photo sent by WhatsApp, Dec 16, 2026 — where they came from and cost not named; no writing or tag |
+
 ## Suggested groupings (vignettes)
 
 1. **Soul-gem altar** — both LED bases lit, aura points + eggs + obsidian sphere on/around them. Dark corner, maximum glow.
