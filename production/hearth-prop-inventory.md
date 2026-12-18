@@ -180,6 +180,17 @@
 | 105 | ![105](../props/prop-105-glass-jars.jpg) | Clear glass jars with flat glass lids — three heights, smallest to tallest; each lid has a pale seal ring; white sticker scraps cannot be read (×3) | Use not named | Photo sent by WhatsApp, Dec 16, 2026 — where they came from and cost not named |
 | 106 | ![106](../props/prop-106-blue-glasses.jpg) | Blue glass drinking glasses — deep blue at the rim and base, fading to near-clear in the middle; wavy, pinched sides with small bubbles in the glass (×2) | Use not named | Bent — they go straight up halfway, then bend the rest of the way. Photo sent by WhatsApp, Dec 16, 2026 — where they came from and cost not named; no writing or tag |
 
+## Dec 18, 2026
+
+| # | Photo | Item | Where/how used | Notes |
+|---|-------|----------------|-------|-------|
+| 107 | ![107](../props/prop-107-glass-bowl-stem.jpg) | Clear glass bowl on a stem — wide and shallow, smooth plain rim and band, rows of small raised points in a diamond pattern on the sides and where the stem meets the bowl, short plain stem, round flat foot | Use not named | Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag |
+| 108 | ![108](../props/prop-108-red-box.jpg) | Square box with a shiny dark red-brown finish — lid open on a back hinge, inside lined in white, empty; a white flap inside the lid carries brown streaks | Use not named | Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag |
+| 109 | ![109](../props/prop-109-black-candle-holder.jpg) | Black metal candle holder — flat round plate on top with a short spike standing in its middle (a thick candle is pushed down onto it), pale dust and round wax marks on the plate, legs of flat black metal straps bent into a curve | Use not named | Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag |
+| 110 | ![110](../props/prop-110-amber-decanter.jpg) | Glass decanter with a stopper — square body with a light amber tint (the color is the glass; the bottle is empty), rows of tiny raised dots pressed into the lower part, shoulders sloping to a short neck, a cork inside the neck, the stopper clear glass, square, covered in small cut points | Use not named | Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag |
+| 111 | ![111](../props/prop-111-blue-bottle-box.jpg) | Tall dark blue bottle box — tall and narrow, dark blue outside, a door at the front opening on a left hinge with a small blue ribbon pull, inside lined in mustard gold, empty, a small black tray at the bottom; the shape made to hold one bottle | Use not named | Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag |
+| 112 | ![112](../props/prop-112-blue-stemmed-glass.jpg) | Stemmed drinking glass — flared rim of deep blue glass, clear body narrowing in the middle and rounding at the bottom, short stem with a round knob, round foot of deep blue glass; wavy and uneven with small bubbles, the look of glass shaped by hand | Use not named | Matches the blue glasses, #106, in color and make — this one stands on a stem. Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag |
+
 ## Suggested groupings (vignettes)
 
 1. **Soul-gem altar** — both LED bases lit, aura points + eggs + obsidian sphere on/around them. Dark corner, maximum glow.
