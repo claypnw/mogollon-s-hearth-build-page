@@ -118,11 +118,13 @@ body { padding-top: 66px; }
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="../shared/narration.css">
 </head>
 <body>
   <a class="mh-help-tab" href="../help-buildpage.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
 
 <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
+<div data-hearth-player></div>
 <div class="wrap">
   <p class="back"><a href="inventory.html">&larr; All props</a> &nbsp;&middot;&nbsp; <a href="../index.html#props">Hearth build page</a></p>
 
@@ -471,5 +473,7 @@ body { padding-top: 66px; }
   }
 })();
 </script>
+<script type="module" src="../hearth-adapter.mjs" data-hearth-family="prop"></script>
+<script type="module" src="../shared/narration.mjs"></script>
 </body>
 </html>
