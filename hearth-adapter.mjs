@@ -6,6 +6,11 @@ const family=[...document.querySelectorAll('script[data-hearth-family]')].find(x
 // place of its standing hint. Only the Before the Hearth family has a
 // sharper reason; every other family leaves the player's generic line.
 if(family==='before')window.hearthEmptyHint='Make a backstory first — then Listen reads it to you.';
+// The Before the Hearth page is tied to a character: mark it so the
+// shared player's default voice follows the character rule there
+// instead of the random roll every other page gets (Clay's design,
+// 2026-12-22).
+if(family==='before')window.hearthCharacterPage=true;
 const qs=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const title=(el,fallback='Section')=>txt(el?.querySelector('h1,h2,h3,h4'))||fallback;
 const providers=new Map();
