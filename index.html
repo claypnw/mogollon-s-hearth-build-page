@@ -569,7 +569,7 @@
           <tr><td><a href="production/item.html?n=101"><img src="props/prop-101-solar-stand.jpg?v=2" alt="Item 101 photo" loading="lazy"></a></td><td>Solar turning display stand, black, with its box — clear round turning plate on a square base <span class="prop-num">(101)</span></td><td>Display stand — turns a small stone piece slowly in the light</td><td>Box reads "Solar Showcase-BD"; price sticker in the photo: $3.99</td></tr>
           <tr><td><a href="production/item.html?n=102"><img src="props/prop-102-gift-box.jpg?v=2" alt="Item 102 photo" loading="lazy"></a></td><td>Open Christmas gift box — red and white candy stripes outside, green paper with white snowflakes inside, brass-colored latch, green ribbons holding the lid open <span class="prop-num">(102)</span></td><td>Gift box — holds a quest reward or a guest token</td><td>Photo sent by WhatsApp, Dec 12, 2026 — no price readable</td></tr>
           <tr><td><a href="production/item.html?n=103"><img src="props/prop-103-manikin-hand.jpg?v=2" alt="Item 103 photo" loading="lazy"></a></td><td>Wood manikin right hand, 10-inch, in its clear box — label reads "CURATE+Colour — WOOD MANIKIN — 10 in (25.4 cm)", "FEMALE • RIGHT", number 861765 <span class="prop-num">(103)</span></td><td>Manikin hand — a guide hand for drawing and carving</td><td>Photo sent by WhatsApp, Dec 12, 2026 — price partly covered, not readable beyond "00"</td></tr>
-          <tr><td></td><td>Printed help card — the Band-Aid mark, with the words for getting help <span class="prop-num">(104)</span></td><td>Stands by the guest tablet — tells a guest where help stands, and that the Band-Aid on any page brings it</td><td>Not yet made — added at the Admin's word, Dec 13, 2026</td></tr>
+          <tr><td></td><td><a href="production/item.html?n=104">Printed help card — the Band-Aid mark, with the words for getting help</a> <span class="prop-num">(104)</span></td><td>Stands by the guest tablet — tells a guest where help stands, and that the Band-Aid on any page brings it</td><td>Not yet made — added at the Admin's word, Dec 13, 2026</td></tr>
           <tr><td><a href="production/item.html?n=105"><img src="props/prop-105-glass-jars.jpg?v=2" alt="Item 105 photo" loading="lazy"></a></td><td>Clear glass jars with flat glass lids — three heights, smallest to tallest; each lid has a pale seal ring; white sticker scraps cannot be read (×3) <span class="prop-num">(105)</span></td><td>Use not named</td><td>Photo sent by WhatsApp, Dec 16, 2026 — where they came from and cost not named</td></tr>
           <tr><td><a href="production/item.html?n=106"><img src="props/prop-106-blue-glasses.jpg?v=2" alt="Item 106 photo" loading="lazy"></a></td><td>Blue glass drinking glasses — deep blue at the rim and base, fading to near-clear in the middle; wavy, pinched sides with small bubbles in the glass (×2) <span class="prop-num">(106)</span></td><td>Use not named</td><td>Bent — they go straight up halfway, then bend the rest of the way. Photo sent by WhatsApp, Dec 16, 2026 — where they came from and cost not named; no writing or tag</td></tr>
           <tr><td><a href="production/item.html?n=107"><img src="props/prop-107-glass-bowl-stem.jpg?v=2" alt="Item 107 photo" loading="lazy"></a></td><td>Clear glass bowl on a stem — wide and shallow, smooth plain rim and band, rows of small raised points in a diamond pattern on the sides and where the stem meets the bowl, short plain stem, round flat foot <span class="prop-num">(107)</span></td><td>Use not named</td><td>Photo sent by WhatsApp, Dec 18, 2026 — where it came from and cost not named; no writing or tag</td></tr>
@@ -712,8 +712,13 @@
           '"><img src="props/' + fname + '?v=2" alt="Item ' + it.n +
           ' photo" loading="lazy"></a>';
       }
+      var nameHtml = esc(it.item);
+      if (!it.photos.length) {
+        nameHtml = '<a href="production/item.html?n=' + it.n + '">' +
+          nameHtml + '</a>';
+      }
       return '<tr><td>' +
-        photo + '</td><td>' + esc(it.item) + ' <span class="prop-num">(' + it.n + ')</span></td><td>' +
+        photo + '</td><td>' + nameHtml + ' <span class="prop-num">(' + it.n + ')</span></td><td>' +
         esc(it.use) + '</td><td>' + esc(it.notes) + '</td></tr>';
     }
     function renderMore(myChain) {
