@@ -76,11 +76,17 @@ for n, photos, item, use, notes in rows:
         )
     else:
         photo_html = ""
+    if photos:
+        item_html = esc(item)
+    else:
+        item_html = (
+            '<a href="production/item.html?n=%d">%s</a>' % (n, esc(item))
+        )
     new_rows.append(
         indent
         + (
             '<tr><td>%s</td><td>%s <span class="prop-num">(%d)</span></td><td>%s</td><td>%s</td></tr>'
-            % (photo_html, esc(item), n, esc(use), esc(notes))
+            % (photo_html, item_html, n, esc(use), esc(notes))
         )
     )
 
