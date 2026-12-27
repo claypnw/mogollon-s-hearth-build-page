@@ -75,11 +75,8 @@
   #status { margin-top: 16px; padding: 14px; border-radius: 8px; display: none; }
   #status.ok { display: block; background: #e2efe0; border: 1px solid #7a9c76; }
   #status.err { display: block; background: #f7e3e3; border: 1px solid #b56a6a; }
-  #tokenbox { display: none; margin-top: 18px; }
-  #tokenbox.open { display: block; }
-  #tokenbox ol { margin: 8px 0; padding-left: 22px; }
-  #tokenbox li { margin-bottom: 8px; }
   .hint { color: var(--muted); font-size: .92rem; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .hidden { display: none !important; }
 </style>
 <style>
@@ -141,9 +138,11 @@ body { padding-top: 66px; }
     <button class="btn" id="editbtn">Edit this item</button>
   </div>
 
+  <div id="status"></div>
+
   <div id="edit" class="hidden">
     <h1>Edit item <span id="e-num"></span></h1>
-    <p class="hint">Change what you need, then tap Save. Your changes go straight into the master inventory.</p>
+    <p class="hint">Change what you need, then tap Save. This page holds no key and saves nothing itself — it sends your changes to Dude, and Dude puts them into the master inventory.</p>
     <div class="card">
       <label for="f-item">Item</label>
       <input type="text" id="f-item" />
@@ -156,35 +155,27 @@ body { padding-top: 66px; }
       <div class="photolist" id="e-photos"></div>
       <label for="f-newphoto" style="margin-top:14px">Add a photo</label>
       <input type="file" id="f-newphoto" accept="image/*" />
+      <input type="text" id="f-website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
     </div>
     <button class="btn" id="savebtn">Save changes</button>
     <button class="btn ghost" id="cancelbtn">Cancel</button>
-    <div id="status"></div>
-
-    <div id="tokenbox" class="card">
-      <h2 style="font-family:Georgia,serif;margin-top:0">One-time setup: your GitHub key</h2>
-      <p>Saving needs a key from GitHub &mdash; a long secret code, like a spare key that only opens one door: your Hearth inventory. You make it, you paste it here once, it stays saved in this browser on your phone. Dude never sees it, and you can throw it away anytime.</p>
-      <ol>
-        <li>On <b>github.com</b>, tap your picture (top right) &rarr; <b>Settings</b>.</li>
-        <li>Scroll the left menu to the very bottom &rarr; <b>Developer settings</b>.</li>
-        <li><b>Personal access tokens</b> &rarr; <b>Fine-grained tokens</b> &rarr; <b>Generate new token</b>.</li>
-        <li>Name it <b>hearth-inventory</b>. Set expiration to <b>1 year</b>.</li>
-        <li>Under <b>Repository access</b> choose <b>Only select repositories</b> &rarr; pick <b>mogollon-s-hearth-build-page</b>.</li>
-        <li>Under <b>Permissions</b> &rarr; <b>Repository permissions</b> &rarr; <b>Contents</b> &rarr; <b>Read and write</b>.</li>
-        <li><b>Generate token</b>, then <b>copy</b> the code it shows.</li>
-      </ol>
-      <label for="f-token">Paste your key here</label>
-      <input type="text" id="f-token" autocomplete="off" autocapitalize="off" spellcheck="false" />
-      <button class="btn" id="tokenbtn">Save key and continue</button>
-    </div>
   </div>
 </div>
 
 <script>
 (function () {
   'use strict';
-  var REPO = 'claypnw/mogollon-s-hearth-build-page';
-  var API = 'https://api.github.com/repos/' + REPO + '/contents/';
+  /* The save road (Clay's order, 2026-12-27): this page holds no
+     GitHub key and writes nothing itself. A save sends the change
+     ask through the journal program (mogollons-journal-send) into
+     the private claypnw/mogollons-stories keeping — a note in the
+     messages folder, and a new photo as a file on the same
+     program's uploads road — and Dude makes the change in the
+     master inventory from there, with his own key. The note's From
+     names the Admin because this page is his own editor; a send
+     from this page asks, it never writes. */
+  var SEND_ROAD = 'https://mogollons-journal-send.claypnw.workers.dev/';
+  var ADMIN_FROM = 'claypnw@gmail.com';
   var params = new URLSearchParams(location.search);
   var num = parseInt(params.get('n'), 10);
   var item = null, allLines = null;
@@ -263,7 +254,6 @@ body { padding-top: 66px; }
     newFiles = [];
     $('f-newphoto').value = '';
     renderEditPhotos();
-    hide('tokenbox');
     $('status').className = ''; $('status').style.display = 'none';
   }
 
@@ -279,24 +269,16 @@ body { padding-top: 66px; }
     e.target.value = '';
   });
 
-  function token() { return localStorage.getItem('hearth_gh_token') || ''; }
-
-  function gh(path, method, body) {
-    return fetch(API + path, {
-      method: method,
-      headers: {
-        'Authorization': 'Bearer ' + token(),
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      },
-      body: body ? JSON.stringify(body) : undefined
+  function sendToDude(body) {
+    return fetch(SEND_ROAD, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
     }).then(function (r) {
-      return r.json().then(function (j) { return { ok: r.ok, status: r.status, json: j }; });
+      return r.json().then(function (j) { return { ok: r.ok && !!j.ok, status: r.status, json: j }; });
     });
   }
 
-  function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
-  function b64decode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
   function cleanText(s) {
     return String(s == null ? '' : s).replace(/\|/g, '¦').replace(/\r?\n/g, ' ').trim();
   }
@@ -311,13 +293,7 @@ body { padding-top: 66px; }
   }
 
   function doSave() {
-    if (!token()) {
-      $('tokenbox').classList.remove('hidden');
-      $('tokenbox').classList.add('open');
-      status('Paste your GitHub key below first — one time only.', false);
-      return;
-    }
-    status('Saving…', true);
+    status('Sending your changes to Dude…', true);
     $('savebtn').disabled = true;
 
     var taken = editPhotos.filter(function (p) { return p.path; })
@@ -332,60 +308,62 @@ body { padding-top: 66px; }
       }
     });
 
+    var kept = editPhotos.map(function (p) { return p.path; });
+    var removed = item.photos.filter(function (p) { return kept.indexOf(p) === -1; });
+
+    var words = 'PROP EDIT REQUEST — from the prop item page.\n' +
+      'Item ' + item.n + ': ' + item.item + '\n' +
+      'New item name: ' + cleanText($('f-item').value) + '\n' +
+      'New where / how used: ' + cleanText($('f-use').value) + '\n' +
+      'New notes: ' + cleanText($('f-notes').value) + '\n' +
+      'Photos standing after this change:\n' +
+      (kept.length ? kept.map(function (p) { return '  ' + p; }).join('\n') : '  (none)') + '\n' +
+      'Photos to take out:\n' +
+      (removed.length ? removed.map(function (p) { return '  ' + p; }).join('\n') : '  (none)') + '\n' +
+      'New photos sent with this ask:\n' +
+      (uploads.length ? uploads.map(function (u) { return '  uploads/prop-photo-' + item.n + '-' + u.fname + '.json — to stand as ../props/' + u.fname; }).join('\n') : '  (none)');
+
+    if (words.length > 4000) {
+      status('Not sent: the change ask runs too long for the send road. Shorten the notes and try again — nothing was sent.', false);
+      $('savebtn').disabled = false;
+      return;
+    }
+
+    /* New photos ride first, each as its own file on the journal
+       program's uploads road; the ask itself goes last, so an ask
+       never lands naming a photo that did not arrive. */
     var chain = Promise.resolve();
     uploads.forEach(function (u) {
       chain = chain.then(function () {
-        return gh('props/' + u.fname, 'PUT', {
-          message: 'Add prop photo ' + u.fname + ' via item page',
-          content: u.dataUrl.split(',')[1]
+        return sendToDude({
+          path: 'uploads/prop-photo-' + item.n + '-' + u.fname + '.json',
+          text: JSON.stringify({
+            kind: 'prop-edit-photo',
+            item: item.n,
+            filename: u.fname,
+            dataUrl: u.dataUrl
+          })
         });
       }).then(function (r) {
-        if (!r.ok) throw new Error('Photo upload failed (HTTP ' + r.status + ').');
+        if (!r.ok) throw new Error('A photo could not be sent (HTTP ' + r.status + (r.json && r.json.error ? ': ' + r.json.error : '') + ').');
       });
     });
 
-    chain.then(function () { return gh('production/hearth-prop-inventory.md', 'GET'); })
-      .then(function (r) {
-        if (!r.ok) throw new Error('Could not read the inventory (HTTP ' + r.status + ').');
-        var text = b64decode(r.json.content);
-        var parsed = parseMD(text);
-        var target = null;
-        parsed.items.forEach(function (it) { if (it.n === item.n) target = it; });
-        if (!target) throw new Error('Item ' + item.n + ' is no longer in the inventory.');
-        target.item = cleanText($('f-item').value);
-        target.use = cleanText($('f-use').value);
-        target.notes = cleanText($('f-notes').value);
-        target.photos = editPhotos.map(function (p) { return p.path; });
-        var ph = target.photos.map(function (p, i) {
-          return '![' + target.n + String.fromCharCode(97 + i) + '](' + p + ')';
-        }).join(' ');
-        parsed.lines[target.lineIndex] =
-          '| ' + target.n + ' | ' + ph + ' | ' + target.item + ' | ' + target.use + ' | ' + target.notes + ' |';
-        return gh('production/hearth-prop-inventory.md', 'PUT', {
-          message: 'Update prop item ' + item.n + ' via item page',
-          content: b64encode(parsed.lines.join('\n')),
-          sha: r.json.sha
+    chain.then(function () {
+        return sendToDude({
+          note: true,
+          from: ADMIN_FROM,
+          words: words,
+          trap: $('f-website').value || ''
         });
       })
       .then(function (r) {
-        if (!r.ok) throw new Error('Could not save (HTTP ' + r.status + '). Your key may be wrong or expired.');
-        item.item = cleanText($('f-item').value);
-        item.use = cleanText($('f-use').value);
-        item.notes = cleanText($('f-notes').value);
-        item.photos = editPhotos.map(function (p) { return p.path; });
-        renderView();
+        if (!r.ok) throw new Error('The ask could not be sent (HTTP ' + r.status + (r.json && r.json.error ? ': ' + r.json.error : '') + ').');
         hide('edit'); show('view');
-        status('Saved — the inventory table updates within a few minutes.', true);
+        status('Sent to Dude. He will make the change in the master inventory — this page shows the item as it stands until he does.', true);
       })
       .catch(function (err) {
-        var msg = 'Not saved: ' + err.message + ' Nothing was changed.';
-        if (/HTTP 40[13]/.test(err.message)) {
-          try { localStorage.removeItem('hearth_gh_token'); } catch (e) {}
-          $('tokenbox').classList.remove('hidden');
-          $('tokenbox').classList.add('open');
-          msg += ' Your saved key was cleared — paste a fresh key below and tap "Save key and continue".';
-        }
-        status(msg, false);
+        status('Not sent: ' + err.message + ' Nothing was changed — try again, or tell Dude in the chat.', false);
       })
       .then(function () { $('savebtn').disabled = false; });
   }
@@ -393,14 +371,6 @@ body { padding-top: 66px; }
   $('editbtn').addEventListener('click', openEdit);
   $('cancelbtn').addEventListener('click', function () { hide('edit'); show('view'); });
   $('savebtn').addEventListener('click', doSave);
-  $('tokenbtn').addEventListener('click', function () {
-    var v = $('f-token').value.trim();
-    if (!v) { status('Paste the key first.', false); return; }
-    localStorage.setItem('hearth_gh_token', v);
-    $('f-token').value = '';
-    $('tokenbox').classList.remove('open');
-    doSave();
-  });
 
   // boot
   fetch('hearth-prop-inventory.md', { cache: 'no-store' })
